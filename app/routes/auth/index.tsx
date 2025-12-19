@@ -1,9 +1,14 @@
-import React from "react";
+import AuthForm from "~/features/auth/ui/auth-form";
+import AuthRouteWrapper from "~/features/auth/ui/auth-route-wrapper";
 
-type Props = {};
-
-const login = (props: Props) => {
-  return <div>login</div>;
+const Auth = () => {
+  return (
+    <AuthRouteWrapper>
+      <main className="">
+        <AuthForm />
+      </main>
+    </AuthRouteWrapper>
+  );
 };
 
-export default login;
+export default Auth;
