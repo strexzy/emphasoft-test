@@ -1,9 +1,10 @@
-import { http } from "~/shared/http/http";
-import axios from "axios";
-import { normalizeAxiosError } from "~/shared/http/errors";
-import { useAuthStore } from "../model/use-auth-store";
+import { normalizeAxiosError } from "~/shared/http/";
+import { useAuthStore } from "~/features/auth/model/";
 
-import type { AuthCredentials, AuthToken } from "./types";
+import type { AuthToken } from "~/features/auth/model/types";
+import type { AuthCredentials } from "~/features/auth/api";
+
+import axios from "axios";
 
 const { actions } = useAuthStore.getState();
 

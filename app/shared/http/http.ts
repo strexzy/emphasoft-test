@@ -1,3 +1,5 @@
+import { useAuthStore } from "~/features/auth/model";
+
 import axios from "axios";
 
 export const http = axios.create({
@@ -5,7 +7,7 @@ export const http = axios.create({
 });
 
 http.interceptors.request.use((config) => {
-  const authToken = localStorage.getItem("authToken");
+  const authToken = useAuthStore.getState().authToken;
   if (authToken && config.headers)
     config.headers.Authorization = `Token ${authToken}`;
   return config;

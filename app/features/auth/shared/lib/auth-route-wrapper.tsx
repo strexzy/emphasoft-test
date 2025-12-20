@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { useAuthStore } from "../model/use-auth-store";
+import { useAuthStore } from "~/features/auth/model/";
 import { useEffect } from "react";
 
 import type { PropsWithChildren } from "react";

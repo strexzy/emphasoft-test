@@ -1,5 +1,5 @@
-import { Button } from "~/shared/ui/button";
-import { Input } from "~/shared/ui/input";
+import { Button } from "~/shared/ui/";
+import { Input } from "~/shared/ui/";
 import {
   Form,
   FormItem,
@@ -7,12 +7,12 @@ import {
   FormControl,
   FormField,
   FormMessage,
-} from "~/shared/ui/form";
+} from "~/shared/ui/";
+import { authApi } from "~/features/auth/api/";
+import { useAuthStore } from "~/features/auth/model/";
 import { useForm } from "react-hook-form";
-import authApi from "~/features/auth/api/api";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useAuthStore } from "../model/use-auth-store";
 
 const loginSchema = z.object({
   username: z
@@ -50,7 +50,7 @@ const AuthForm = () => {
   return (
     <Form {...form}>
       <form
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-5 xl:gap-10"
         onSubmit={form.handleSubmit(onSubmit)}
       >
         <FormField
@@ -58,9 +58,16 @@ const AuthForm = () => {
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="username">Username</FormLabel>
+              <FormLabel className="xl:text-xl" htmlFor="username">
+                Username
+              </FormLabel>
               <FormControl>
-                <Input type="text" placeholder="user" {...field} />
+                <Input
+                  className="xl:text-xl"
+                  type="text"
+                  placeholder="user"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -71,16 +78,18 @@ const AuthForm = () => {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="password">Password</FormLabel>
+              <FormLabel className="xl:text-xl" htmlFor="password">
+                Password
+              </FormLabel>
               <FormControl>
-                <Input type="password" {...field} />
+                <Input className="xl:text-xl" type="password" {...field} />
               </FormControl>
               <FormMessage />
               {authError && <FormMessage>{authError}</FormMessage>}
             </FormItem>
           )}
         />
-        <Button className="w-full">Sign in</Button>
+        <Button className="w-full xl:text-xl">Sign in</Button>
       </form>
     </Form>
   );
