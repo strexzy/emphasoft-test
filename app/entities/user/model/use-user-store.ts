@@ -1,10 +1,10 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import type { UserState, UserStore } from "./types";
+import type { UserState, UserStore } from "./user.types";
 
 const defaultValues: UserState = {
-  userList: [],
+  user: undefined,
   userError: "",
 };
 
@@ -13,15 +13,15 @@ export const useUserStore = create<UserStore>()(
     (set) => ({
       ...defaultValues,
       actions: {
-        setUserList: (newUserList) => set(() => ({ userList: newUserList })),
+        setUser: (newUser) => set(() => ({ user: newUser })),
 
         setUserError: (newUserError) =>
           set(() => ({ userError: newUserError })),
       },
     }),
     {
-      name: "userList",
-      partialize: (state) => ({ userList: state.userList }),
+      name: "user",
+      partialize: (state) => ({ user: state.user }),
       storage: createJSONStorage(() => localStorage),
     },
   ),

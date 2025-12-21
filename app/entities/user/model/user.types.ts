@@ -21,12 +21,12 @@ export interface User {
 export type UserError = string;
 
 export interface UserState {
-  userList: User[] | undefined;
+  user: User | undefined;
   userError: UserError;
 }
 
 export interface UserActions {
-  setUserList: (newUserList: User[]) => void;
+  setUser: (newUser: User) => void;
   setUserError: (newUserError: UserError) => void;
 }
 
