@@ -12,9 +12,8 @@ export interface User {
   username: Username;
   first_name?: FirstName;
   last_name?: LastName;
-  password: Password;
   is_active: IsActive;
-  last_login: Date;
+  last_login: string | null;
   is_superuser: IsSuperuser;
 }
 
