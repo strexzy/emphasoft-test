@@ -1,6 +1,6 @@
+import { type PropsWithChildren, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useAuthStore } from "~/features/auth";
-import { type PropsWithChildren, useEffect } from "react";
 
 const AuthRouteWrapper = ({ children }: PropsWithChildren) => {
   const authToken = useAuthStore((state) => state.authToken);
@@ -9,7 +9,7 @@ const AuthRouteWrapper = ({ children }: PropsWithChildren) => {
 
   useEffect(() => {
     if (authToken) navigate("/", { replace: true });
-  }, [authToken]);
+  }, [authToken, navigate]);
 
   return <>{children}</>;
 };

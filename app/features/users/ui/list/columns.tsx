@@ -1,7 +1,6 @@
-import type { User } from "~/entities/user/model";
-
 import type { ColumnDef } from "@tanstack/react-table";
-import { MoreHorizontal, ArrowUpDown } from "lucide-react";
+import { ArrowUpDown, MoreHorizontal } from "lucide-react";
+import type { User } from "~/entities/user/model";
 
 import { Button } from "~/shared/ui/button";
 import {

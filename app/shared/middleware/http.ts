@@ -1,6 +1,5 @@
-import { useAuthStore } from "~/features/auth/";
-
 import axios from "axios";
+import { useAuthStore } from "~/features/auth/";
 
 export const http = axios.create({
   baseURL: "https://test-assignment.emphasoft.com/api/v1/",

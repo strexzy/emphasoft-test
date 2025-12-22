@@ -1,11 +1,11 @@
 import type {
-  ID,
-  User,
-  Username,
   FirstName,
+  ID,
+  IsActive,
   LastName,
   Password,
-  IsActive,
+  User,
+  Username,
 } from "~/entities/user";
 
 export interface UserCreateCredentials {

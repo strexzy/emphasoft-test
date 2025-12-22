@@ -1,3 +1,4 @@
+import { FilePen, Home, Search } from "lucide-react";
 import {
   SidebarContent,
   SidebarGroup,
@@ -7,8 +8,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "~/shared/ui/";
-
-import { Home, Search, FilePen } from "lucide-react";
 
 const items = [
   {

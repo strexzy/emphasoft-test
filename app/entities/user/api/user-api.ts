@@ -1,13 +1,12 @@
-import { normalizeAxiosError } from "~/shared/middleware";
-import { useUserStore } from "~/entities/user";
-import { http } from "~/shared/middleware";
-
-import type { ID, User } from "~/entities/user";
 import type {
+  ID,
+  User,
+  UserApi,
   UserCreateCredentials,
   UserPatchCredentials,
-  UserApi,
 } from "~/entities/user";
+import { useUserStore } from "~/entities/user";
+import { http, normalizeAxiosError } from "~/shared/middleware";
 
 const { actions } = useUserStore.getState();
 
@@ -49,7 +48,7 @@ async function patchUser({
 
 async function deleteUser(userId: ID): Promise<string> {
   try {
-    const response = await http.delete<void>(`/users/${userId}`);
+    await http.delete<void>(`/users/${userId}`);
     return "Deleted successfully!";
   } catch (error) {
     const { message } = normalizeAxiosError(error);

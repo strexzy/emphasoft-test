@@ -1,8 +1,7 @@
-import { normalizeAxiosError } from "~/shared/middleware";
+import axios from "axios";
 import type { AuthCredentials, AuthToken } from "~/features/auth";
 import { useAuthStore } from "~/features/auth/model/use-auth-store";
-
-import axios from "axios";
+import { normalizeAxiosError } from "~/shared/middleware";
 
 const { actions } = useAuthStore.getState();
 

@@ -1,3 +1,4 @@
+export { default as AuthRouteWrapper } from "./auth-route-wrapper";
 export * from "./button";
 export * from "./card";
 export * from "./checkbox";
@@ -13,4 +14,3 @@ export * from "./skeleton";
 export * from "./spinner";
 export * from "./table";
 export * from "./tooltip";
-export { default as AuthRouteWrapper } from "./auth-route-wrapper";

@@ -1,18 +1,17 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import type { z } from "zod";
+import { authApi, loginSchema, useAuthStore } from "~/features/auth";
 import {
   Button,
-  Input,
   Form,
-  FormItem,
-  FormLabel,
   FormControl,
   FormField,
+  FormItem,
+  FormLabel,
   FormMessage,
+  Input,
 } from "~/shared/ui/";
-import { authApi, useAuthStore, loginSchema } from "~/features/auth";
-
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 
 const AuthForm = () => {
   const { login } = authApi;

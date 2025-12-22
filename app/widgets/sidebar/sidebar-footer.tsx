@@ -1,18 +1,14 @@
+import { ChevronUp, User2 } from "lucide-react";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   SidebarFooter,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "~/shared/ui/";
-
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "~/shared/ui/";
-
-import { ChevronUp, User2 } from "lucide-react";
 
 const AppSidebarFooter = () => {
   return (

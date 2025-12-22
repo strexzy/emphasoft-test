@@ -1,6 +1,6 @@
-import { UsersTable } from "./users-table";
-import { columns } from "./columns";
 import type { User } from "~/entities/user/model";
+import { columns } from "./columns";
+import { UsersTable } from "./users-table";
 
 const data = [
   {

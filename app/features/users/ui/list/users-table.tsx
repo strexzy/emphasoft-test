@@ -1,26 +1,25 @@
-import { useState } from "react";
-
 import {
   type ColumnDef,
-  type SortingState,
   type ColumnFiltersState,
   flexRender,
   getCoreRowModel,
+  getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
-  getFilteredRowModel,
+  type SortingState,
   useReactTable,
 } from "@tanstack/react-table";
+import { useState } from "react";
 
 import {
+  Button,
+  Input,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Button,
-  Input,
 } from "~/shared/ui";
 
 interface DataTableProps<TData, TValue> {

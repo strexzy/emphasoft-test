@@ -1,9 +1,6 @@
-import { normalizeAxiosError } from "~/shared/middleware";
+import type { User, UsersApi } from "~/entities/user";
 import { useUsersStore } from "~/entities/user";
-import { http } from "~/shared/middleware";
-
-import type { User } from "~/entities/user";
-import type { UsersApi } from "~/entities/user";
+import { http, normalizeAxiosError } from "~/shared/middleware";
 
 const { actions } = useUsersStore.getState();
 

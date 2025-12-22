@@ -1,8 +1,7 @@
+import { Outlet } from "react-router";
+import { useIsMobile } from "~/shared/hooks/";
 import { SidebarProvider, SidebarTrigger } from "~/shared/ui/";
 import { AppSidebar } from "~/widgets/sidebar/";
-import { useIsMobile } from "~/shared/hooks/";
-
-import { Outlet } from "react-router";
 
 const UserLayout = () => {
   return (

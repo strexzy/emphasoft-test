@@ -3,8 +3,8 @@
 // entities user api
 
 export { default as userApi } from "~/entities/user/api/user-api";
-export { default as usersApi } from "~/entities/user/api/users-api";
 export * from "~/entities/user/api/user-api.types";
+export { default as usersApi } from "~/entities/user/api/users-api";
 export * from "~/entities/user/api/users-api.types";
 
 // entities user model
