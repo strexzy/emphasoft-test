@@ -1,87 +1,113 @@
-# Welcome to React Router!
+# Тестовое задание Emphasoft — SPA (React + TypeScript)
 
-A modern, production-ready template for building full-stack React applications using React Router.
+**Кратко:** одностраничное приложение с адаптивной вёрсткой, авторизацией, списком пользователей (фильтрация по username + сортировка по id), создание/редактирование пользователя с валидацией.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
-
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
-
-```bash
-npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+**DEPLOYMENT:** https://emphasoft-test-three.vercel.app/
 
 ---
 
-Built with ❤️ using React Router.
+## Стек технологий
+
+- **React + TypeScript**
+- **React Router v7** (nested routes)
+- **Tailwind CSS + shadcn/ui** (UI)
+- **Zustand** (store)
+- **axios** (HTTP)
+- **react-hook-form** + **zod** (формы + валидация)
+- **tanstack-table** (таблица пользователей)
+- **Prettier** (форматирование)
+- **Biome** (линтинг)
+
+---
+
+## Особенности реализации
+
+- Адаптивная верстка — мобильная/планшет/десктоп логика через Tailwind breakpoints.
+- Авторизация с формой и валидацией (zod) — на входе username + password, токен хранится в store и в `localStorage`.
+- Nested routes для авторизованных и публичных частей приложения (например, `/user-list`, `/user-create`, `/user-edit` внутри user-layout).
+- Глобальное состояние через Zustand (состояние авторизации, текущий user, UI-flags).
+- Работа с API через axios instance, interceptor для токена, error handling.
+- CRUD для пользователей: получение списка с параметрами фильтрации/сортировки, создание, редактирование.
+- Таблица реализована через TanStack Table, предоставляет возможности фильтрациии и сортировки пользователей.
+
+---
+
+## Структура проекта (основные папки)
+
+- Применение архитектуры папок и файлов, аналогичной FSD, для обеспечения лёгкости масштабирования и дальнейшего развития проекта.
+
+```
+/app
+  /entities     # Слой доменных сущностей. Содержит бизнес-модели и API, напрямую связанные с предметной областью.
+  /features     # Слой пользовательских сценариев (use cases). Здесь реализована прикладная логика.
+  /routes       # Слой маршрутизации приложения (React Router v7).
+  /shared       # Переиспользуемый инфраструктурный слой.
+  /widgets      # Составные UI-блоки, собирающие несколько features/entities (sidebar).
+```
+
+---
+
+## Запуск и основные команды
+
+(пример для npm; замените `npm` на `pnpm`/`yarn`, если используете их)
+
+```bash
+# установить зависимости
+npm install
+
+# локальная разработка
+npm run dev
+
+# сборка
+npm run build
+
+# линтинг (biome)
+npm run lint-format
+```
+
+---
+
+## Валидация форм — что реализовано
+
+- Валидация на клиенте через `zod` + `react-hook-form`.
+- Правила валидации согласно документации API (схемы пользователей)
+
+- Ошибки в UI выводятся рядом с полем; схемы zod вынесены в `/features/*feature's name*/validation`.
+
+---
+
+## Nested routes и защита маршрутoв
+
+- Маршруты организованы через React Router v7. Для защищённых сегментов используется обёртка `ProtectedRouteWrapper` (redirect на `/login`).
+- Подстраницы (user-list, user-create, user-edit) находятся как дочерние маршруты внутри родительского `user-layout`.
+
+---
+
+## Store (Zustand)
+
+- `authStore` — хранит токен.
+- `userStore` - хранит состояние конкретного пользователя для работы с ним
+- `usersStore` — хранит массив пользователей для работы с таблицей
+
+---
+
+## UI / таблица пользователей
+
+- Таблица реализована на TanStack Table.
+- Фильтрация: клиентская строка поиска по `username`.
+- Сортировка: по `id`.
+
+---
+
+## Кодстайл и проверки
+
+- Prettier — форматирование
+- Biome — линтинг и статические проверки
+- Типизация — TypeScript
+
+---
+
+## Контакты
+
+- TG: @hppysfck
+- Email: roma.kharitonov2@yandex.ru
