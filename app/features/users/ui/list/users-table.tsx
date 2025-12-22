@@ -27,7 +27,7 @@ interface DataTableProps<TData, TValue> {
   data: TData[];
 }
 
-export function UsersTable<TData, TValue>({
+function UsersTable<TData, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
@@ -129,3 +129,5 @@ export function UsersTable<TData, TValue>({
     </div>
   );
 }
+
+export default UsersTable;

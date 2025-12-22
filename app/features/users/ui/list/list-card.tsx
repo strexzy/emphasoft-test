@@ -1,6 +1,6 @@
 import type { User } from "~/entities/user";
 import { columns } from "./columns";
-import { UsersTable } from "./users-table";
+import UsersTable from "./users-table";
 
 interface ListCardProps {
   data: User[];
