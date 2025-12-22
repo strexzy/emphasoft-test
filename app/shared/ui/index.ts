@@ -13,3 +13,4 @@ export * from "./skeleton";
 export * from "./spinner";
 export * from "./table";
 export * from "./tooltip";
+export { default as AuthRouteWrapper } from "./auth-route-wrapper";

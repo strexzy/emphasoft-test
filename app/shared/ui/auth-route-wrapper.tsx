@@ -1,8 +1,6 @@
 import { useNavigate } from "react-router";
-import { useAuthStore } from "~/features/auth/model/";
-import { useEffect } from "react";
-
-import type { PropsWithChildren } from "react";
+import { useAuthStore } from "~/features/auth";
+import { type PropsWithChildren, useEffect } from "react";
 
 const AuthRouteWrapper = ({ children }: PropsWithChildren) => {
   const authToken = useAuthStore((state) => state.authToken);

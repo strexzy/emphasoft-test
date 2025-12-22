@@ -4,7 +4,7 @@ import { useIsMobile } from "~/shared/hooks/";
 
 import { Outlet } from "react-router";
 
-const index = () => {
+const UserLayout = () => {
   return (
     <SidebarProvider>
       <main className="w-full h-screen flex flex-col md:flex-row">
@@ -16,4 +16,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default UserLayout;

@@ -1,4 +1,4 @@
-import { useAuthStore } from "~/features/auth/model";
+import { useAuthStore } from "~/features/auth/";
 
 import axios from "axios";
 

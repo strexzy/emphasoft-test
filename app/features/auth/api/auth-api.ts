@@ -1,8 +1,6 @@
-import { normalizeAxiosError } from "~/shared/http/";
-import { useAuthStore } from "~/features/auth/model/";
-
-import type { AuthToken } from "~/features/auth/model/types";
-import type { AuthCredentials } from "~/features/auth/api";
+import { normalizeAxiosError } from "~/shared/middleware";
+import type { AuthCredentials, AuthToken } from "~/features/auth";
+import { useAuthStore } from "~/features/auth/model/use-auth-store";
 
 import axios from "axios";
 

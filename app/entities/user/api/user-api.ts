@@ -1,13 +1,13 @@
-import { normalizeAxiosError } from "~/shared/http/";
-import { useUserStore } from "~/entities/user/model";
-import { http } from "~/shared/http/";
+import { normalizeAxiosError } from "~/shared/middleware";
+import { useUserStore } from "~/entities/user";
+import { http } from "~/shared/middleware";
 
-import type { ID, User } from "~/entities/user/model";
+import type { ID, User } from "~/entities/user";
 import type {
   UserCreateCredentials,
   UserPatchCredentials,
   UserApi,
-} from "~/entities/user/api";
+} from "~/entities/user";
 
 const { actions } = useUserStore.getState();
 

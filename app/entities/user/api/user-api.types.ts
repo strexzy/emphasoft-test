@@ -6,7 +6,7 @@ import type {
   LastName,
   Password,
   IsActive,
-} from "~/entities/user/model";
+} from "~/entities/user";
 
 export interface UserCreateCredentials {
   username: Username;

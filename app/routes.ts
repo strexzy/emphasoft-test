@@ -6,10 +6,12 @@ import {
 } from "@react-router/dev/routes";
 
 export default [
-  layout("routes/users/index.tsx", [
+  layout("routes/users/user-layout.tsx", [
     index("routes/users/user-home.tsx"),
     route("user-list", "routes/users/user-list.tsx"),
     route("user-edit", "routes/users/user-edit.tsx"),
   ]),
-  route("auth", "routes/auth/index.tsx"),
+  layout("routes/auth/auth-layout.tsx", [
+    route("login", "routes/auth/auth-login.tsx"),
+  ]),
 ] satisfies RouteConfig;

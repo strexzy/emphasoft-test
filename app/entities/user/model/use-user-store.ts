@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import type { UserState, UserStore } from "./user.types";
+import type { UserState, UserStore } from "~/entities/user";
 
 const defaultValues: UserState = {
   user: undefined,

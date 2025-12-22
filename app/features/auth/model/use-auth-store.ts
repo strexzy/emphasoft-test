@@ -1,7 +1,7 @@
+import type { AuthState, AuthStore } from "~/features/auth";
+
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-
-import type { AuthState, AuthStore } from "~/features/auth/model/";
 
 const defaultValues: AuthState = {
   authToken: "",
