@@ -1,9 +1,9 @@
 import { MoreHorizontal } from "lucide-react";
 import { useNavigate } from "react-router";
-import { toast } from "sonner";
 import type { User } from "~/entities/user";
 import { deleteUser, getUsers } from "~/entities/user";
 import { useUserStore } from "~/entities/user/model/use-user-store";
+import { callToast } from "~/shared/lib";
 import { Button } from "~/shared/ui/button";
 import {
   DropdownMenu,
@@ -28,9 +28,7 @@ const UserActions = ({ user }: UserActionsProps) => {
   };
 
   const handleDelete = (): void => {
-    deleteUser(user.id).then(getUsers);
-
-    toast("User was deleted successfully!");
+    deleteUser(user.id).then(callToast).then(getUsers);
   };
 
   return (

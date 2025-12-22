@@ -1,10 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import type { z } from "zod";
 import { patchUser } from "~/entities/user";
 import { useUserStore } from "~/entities/user/model/use-user-store";
 import { editSchema } from "~/features/users/";
+import { callToast } from "~/shared/lib";
 import {
   Button,
   Form,
@@ -47,8 +47,7 @@ const EditForm = () => {
         },
       };
 
-      patchUser(data);
-      toast("User edited successfully!");
+      patchUser(data).then(callToast);
     }
   };
 

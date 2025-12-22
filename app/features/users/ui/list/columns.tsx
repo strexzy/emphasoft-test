@@ -40,7 +40,7 @@ export const columns: ColumnDef<User>[] = [
     accessorKey: "last_name",
     header: () => <div className="font-bold">Last name</div>,
     cell: ({ row }) => {
-      const lastName = row.getValue("first_name") as string;
+      const lastName = row.getValue("last_name") as string;
       return <div>{lastName ? lastName : "-"}</div>;
     },
   },

@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import type { z } from "zod";
 import { createUser, getUsers, useUserStore } from "~/entities/user";
 import { createSchema } from "~/features/users/";
+import { callToast } from "~/shared/lib";
 import {
   Button,
   Form,
@@ -30,9 +30,7 @@ const CreateForm = () => {
 
   const onSubmit = (data: z.infer<typeof createSchema>) => {
     createUser(data);
-    getUsers();
-
-    toast("User created successfully!");
+    getUsers().then(callToast);
   };
 
   return (

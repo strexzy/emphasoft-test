@@ -55,7 +55,7 @@ function UsersTable<TData, TValue>({
   const navigate = useNavigate();
 
   return (
-    <div className="max-w-screen overflow-scroll rounded-md border">
+    <div className="max-w-screen rounded-md border">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
