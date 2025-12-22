@@ -1,16 +1,15 @@
 import type {
   ID,
   User,
-  UserApi,
   UserCreateCredentials,
   UserPatchCredentials,
 } from "~/entities/user";
-import { useUserStore } from "~/entities/user";
+import { useUserStore } from "~/entities/user/model/use-user-store";
 import { http, normalizeAxiosError } from "~/shared/middleware";
 
 const { actions } = useUserStore.getState();
 
-async function getUser(userId: ID): Promise<void> {
+export async function getUser(userId: ID): Promise<void> {
   try {
     const response = await http.get<User>(`/users/${userId}`);
     actions.setUser(response.data);
@@ -21,7 +20,9 @@ async function getUser(userId: ID): Promise<void> {
   }
 }
 
-async function createUser(userData: UserCreateCredentials): Promise<void> {
+export async function createUser(
+  userData: UserCreateCredentials,
+): Promise<void> {
   try {
     const response = await http.post<User>("/users/", userData);
     actions.setUser(response.data);
@@ -32,7 +33,7 @@ async function createUser(userData: UserCreateCredentials): Promise<void> {
   }
 }
 
-async function patchUser({
+export async function patchUser({
   userId,
   updatedFields,
 }: UserPatchCredentials): Promise<void> {
@@ -46,7 +47,7 @@ async function patchUser({
   }
 }
 
-async function deleteUser(userId: ID): Promise<string> {
+export async function deleteUser(userId: ID): Promise<string> {
   try {
     await http.delete<void>(`/users/${userId}`);
     return "Deleted successfully!";
@@ -56,12 +57,3 @@ async function deleteUser(userId: ID): Promise<string> {
     throw Error(message);
   }
 }
-
-const userApi: UserApi = {
-  getUser,
-  createUser,
-  patchUser,
-  deleteUser,
-};
-
-export default userApi;

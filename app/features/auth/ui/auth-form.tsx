@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
-import { authApi, loginSchema, useAuthStore } from "~/features/auth";
+import { login, loginSchema, useAuthStore } from "~/features/auth";
 import {
   Button,
   Form,
@@ -14,8 +14,6 @@ import {
 } from "~/shared/ui/";
 
 const AuthForm = () => {
-  const { login } = authApi;
-
   const { authError } = useAuthStore((state) => state);
 
   const form = useForm<z.infer<typeof loginSchema>>({

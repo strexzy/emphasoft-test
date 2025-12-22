@@ -1,4 +1,5 @@
 export { default as AuthRouteWrapper } from "./auth-route-wrapper";
+export { default as ProtectedRouteWrapper } from "./protected-route-wrapper";
 export * from "./button";
 export * from "./card";
 export * from "./checkbox";

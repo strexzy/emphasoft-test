@@ -1,7 +1,7 @@
 import { Outlet } from "react-router";
 import { AuthRouteWrapper } from "~/shared/ui/";
 
-const Auth = () => {
+const AuthLayout = () => {
   return (
     <AuthRouteWrapper>
       <main className="w-full h-screen flex flex-col justify-center items-center gap-10">
@@ -14,4 +14,4 @@ const Auth = () => {
   );
 };
 
-export default Auth;
+export default AuthLayout;

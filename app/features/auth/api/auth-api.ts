@@ -5,7 +5,10 @@ import { normalizeAxiosError } from "~/shared/middleware";
 
 const { actions } = useAuthStore.getState();
 
-async function login({ username, password }: AuthCredentials): Promise<void> {
+export async function login({
+  username,
+  password,
+}: AuthCredentials): Promise<void> {
   try {
     const response = await axios.post<{ token: AuthToken }>(
       "https://test-assignment.emphasoft.com/api/v1/login/",
@@ -22,8 +25,6 @@ async function login({ username, password }: AuthCredentials): Promise<void> {
   }
 }
 
-const authApi = {
-  login,
-};
-
-export default authApi;
+export function logout(): void {
+  actions.setAuthToken("");
+}

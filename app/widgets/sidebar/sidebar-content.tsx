@@ -1,4 +1,5 @@
-import { FilePen, Home, Search } from "lucide-react";
+import { Home, Search } from "lucide-react";
+import { Link } from "react-router";
 import {
   SidebarContent,
   SidebarGroup,
@@ -20,11 +21,6 @@ const items = [
     url: "/user-list",
     icon: Search,
   },
-  {
-    title: "Edit",
-    url: "/user-edit",
-    icon: FilePen,
-  },
 ];
 
 const AppSidebarContent = () => {
@@ -37,10 +33,10 @@ const AppSidebarContent = () => {
             {items.map((item) => (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild>
-                  <a href={item.url}>
+                  <Link to={item.url}>
                     <item.icon />
                     <span>{item.title}</span>
-                  </a>
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}

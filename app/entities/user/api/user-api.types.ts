@@ -20,10 +20,3 @@ export interface UserPatchCredentials {
   userId: ID;
   updatedFields: Partial<User>;
 }
-
-export interface UserApi {
-  getUser: (userId: ID) => Promise<void>;
-  createUser: (data: UserCreateCredentials) => Promise<void>;
-  patchUser: (data: UserPatchCredentials) => Promise<void>;
-  deleteUser: (userId: ID) => Promise<string>;
-}

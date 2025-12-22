@@ -1,6 +1,6 @@
 // api
 
-export { default as authApi } from "~/features/auth/api/auth-api";
+export * from "~/features/auth/api/auth-api";
 export * from "~/features/auth/api/auth-api.types";
 
 // model

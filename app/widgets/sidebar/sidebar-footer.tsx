@@ -1,4 +1,5 @@
 import { ChevronUp, User2 } from "lucide-react";
+import { logout } from "~/features/auth";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,13 +24,7 @@ const AppSidebarFooter = () => {
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" className="w-full">
-              <DropdownMenuItem>
-                <span>Account</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <span>Billing</span>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={logout}>
                 <span>Sign out</span>
               </DropdownMenuItem>
             </DropdownMenuContent>

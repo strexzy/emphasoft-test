@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "~/shared/ui/";
 
-const Login = () => {
+const AuthLogin = () => {
   return (
     <Card className="w-full max-w-75 md:max-w-150 xl:max-w-180">
       <CardHeader>
@@ -28,4 +28,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default AuthLogin;
