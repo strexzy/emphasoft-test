@@ -9,7 +9,9 @@ import {
   type SortingState,
   useReactTable,
 } from "@tanstack/react-table";
+import { Plus } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 import {
   Button,
@@ -49,6 +51,8 @@ function UsersTable<TData, TValue>({
       columnFilters,
     },
   });
+
+  const navigate = useNavigate();
 
   return (
     <div className="max-w-screen overflow-scroll rounded-md border">
@@ -107,7 +111,16 @@ function UsersTable<TData, TValue>({
             className="max-w-sm"
           />
         </div>
-        <div className="space-x-2">
+        <Button
+          onClick={() => {
+            navigate("/user-create");
+          }}
+          variant="outline"
+          size="sm"
+        >
+          <Plus />
+        </Button>
+        <div className="flex md:space-x-2 lg:space-x-2 xl:space-x-2">
           <Button
             variant="outline"
             size="sm"

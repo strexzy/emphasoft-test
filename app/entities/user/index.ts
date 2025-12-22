@@ -1,5 +1,3 @@
-// entities user
-
 // entities user api
 
 export * from "~/entities/user/api/user-api";

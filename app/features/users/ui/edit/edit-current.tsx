@@ -2,9 +2,9 @@ import { useUserStore } from "~/entities/user";
 
 import {
   Card,
-  CardHeader,
   CardContent,
   CardDescription,
+  CardHeader,
   CardTitle,
   Spinner,
 } from "~/shared/ui/";

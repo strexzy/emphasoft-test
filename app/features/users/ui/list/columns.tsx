@@ -1,10 +1,8 @@
-import UserActions from "./user-actions";
-
 import type { ColumnDef } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 import type { User } from "~/entities/user/";
-
 import { Button } from "~/shared/ui/button";
+import UserActions from "./users-actions";
 
 export const columns: ColumnDef<User>[] = [
   {

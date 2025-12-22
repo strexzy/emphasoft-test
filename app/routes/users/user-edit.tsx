@@ -4,9 +4,9 @@ import EditForm from "~/features/users/ui/edit/edit-form";
 
 import {
   Card,
-  CardHeader,
   CardContent,
   CardDescription,
+  CardHeader,
   CardTitle,
 } from "~/shared/ui/";
 

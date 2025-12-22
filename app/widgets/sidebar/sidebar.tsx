@@ -1,5 +1,5 @@
 import { Sidebar } from "~/shared/ui/";
-import { AppSidebarContent, AppSidebarFooter } from "~/widgets/sidebar/";
+import { AppSidebarContent, AppSidebarFooter } from "~/widgets/sidebar";
 
 const AppSidebar = () => {
   return (

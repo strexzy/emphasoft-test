@@ -1,5 +1,8 @@
 import { MoreHorizontal } from "lucide-react";
+import { useNavigate } from "react-router";
+import { toast } from "sonner";
 import type { User } from "~/entities/user";
+import { deleteUser, getUsers } from "~/entities/user";
 import { useUserStore } from "~/entities/user/model/use-user-store";
 import { Button } from "~/shared/ui/button";
 import {
@@ -10,7 +13,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "~/shared/ui/dropdown-menu";
-import { useNavigate } from "react-router";
 
 interface UserActionsProps {
   user: User;
@@ -25,7 +27,12 @@ const UserActions = ({ user }: UserActionsProps) => {
     navigate("/user-edit");
   };
 
-  const handleDelete = (): void => {};
+  const handleDelete = (): void => {
+    deleteUser(user.id).then(getUsers);
+
+    toast("User was deleted successfully!");
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

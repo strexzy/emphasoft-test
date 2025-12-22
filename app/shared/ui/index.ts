@@ -1,5 +1,4 @@
 export { default as AuthRouteWrapper } from "./auth-route-wrapper";
-export { default as ProtectedRouteWrapper } from "./protected-route-wrapper";
 export * from "./button";
 export * from "./card";
 export * from "./checkbox";
@@ -8,6 +7,7 @@ export * from "./form";
 export * from "./input";
 export * from "./label";
 export * from "./navigation-menu";
+export { default as ProtectedRouteWrapper } from "./protected-route-wrapper";
 export * from "./separator";
 export * from "./sheet";
 export * from "./sidebar";

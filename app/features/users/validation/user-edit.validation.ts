@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const userSchema = z.object({
+export const editSchema = z.object({
   username: z
     .string()
     .max(150, "Username cannot be longer than 150 characters")
@@ -20,4 +20,4 @@ export const userSchema = z.object({
     .optional(),
 });
 
-export default userSchema;
+export default editSchema;

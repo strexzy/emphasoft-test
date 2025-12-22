@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { getUsers } from "~/entities/user";
 import { useUsersStore } from "~/entities/user/model/use-users-store";
-import ListCard from "~/features/users/ui/list/list-card";
+import { columns } from "~/features/users/ui/list/columns";
+import UsersTable from "~/features/users/ui/list/users-table";
 import { Spinner } from "~/shared/ui";
 
 const UserList = () => {
@@ -25,7 +26,7 @@ const UserList = () => {
   return (
     <div className="w-full h-full flex flex-col justify-center items-center gap-3">
       <h1 className="w-full text-center text-2xl font-bold">Users dashboard</h1>
-      <ListCard data={usersList} />
+      <UsersTable columns={columns} data={usersList} />
     </div>
   );
 };
