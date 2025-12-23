@@ -2,7 +2,7 @@
 
 **Кратко:** одностраничное приложение с адаптивной вёрсткой, авторизацией, списком пользователей (фильтрация по username + сортировка по id), создание/редактирование пользователя с валидацией.
 
-**DEPLOYMENT:** https://emphasoft-test-three.vercel.app/
+**DEPLOYMENT:** https://emphasoft-test-eight.vercel.app/login
 
 ---
 
