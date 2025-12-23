@@ -48,7 +48,7 @@ export const columns: ColumnDef<User>[] = [
     accessorKey: "is_active",
     header: () => <div className="font-bold">Active</div>,
     cell: ({ row }) => {
-      const isActive = row.getValue("first_name") as boolean;
+      const isActive = row.getValue("is_active") as boolean;
       return <div>{isActive ? "Yes" : "No"}</div>;
     },
   },
@@ -65,7 +65,7 @@ export const columns: ColumnDef<User>[] = [
     accessorKey: "is_superuser",
     header: () => <div className="font-bold">Supersuer</div>,
     cell: ({ row }) => {
-      const superuser = row.getValue("first_name") as boolean;
+      const superuser = row.getValue("is_superuser") as boolean;
       return <div>{superuser ? "Yes" : "No"}</div>;
     },
   },

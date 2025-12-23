@@ -10,7 +10,7 @@ import {
 
 const UserCreate = () => {
   return (
-    <div className="w-full h-full flex flex-col-reverse md:flex-row lg:flex-row xl:flex-row justify-center items-center gap-5">
+    <div className="w-full max-h-screen flex justify-center items-center gap-5">
       <Card className="w-full max-w-75 md:max-w-150 xl:max-w-180">
         <CardHeader>
           <CardTitle className="text-xl md:text-3xl lg:text-4xl xl:text-5xl text-center">
